@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <h2>Milestone 4: Admin Panel and Analytics</h2>
+  <span class="week">Weeks 7–8</span>
+</div>
+
+<!-- SIDEBAR -->
+{% include 'sidebar.html' %}
+
+<!-- MAIN CONTENT -->
+<div class="content">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Camera Zones</h3>
+
+<form method="post" action="/add_camera">
+  <input name="name" placeholder="Camera Name" required>
+  <button>Add Camera</button>
+</form>
+
+<div class="grid">
+  {% for cam in cameras %}
+  <div class="card">
+    <h4>{{ cam.name }} (ID {{ cam.id }})</h4>
+    <p>Zone A: {{ cam.zone_a }}</p>
+    <p>Zone B: {{ cam.zone_b }}</p>
+    <p>Zone C: {{ cam.zone_c }}</p>
+    <hr>
+    <b>Total: {{ cam.total }}</b><br><br>
+    <a href="/delete_camera/{{ cam.id }}" style="color:red">Delete</a>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

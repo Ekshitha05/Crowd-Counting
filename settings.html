@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Settings</h3>
+
+<div class="card">
+
+  <!-- Enable siren -->
+  <button onclick="enableSiren()">Enable Siren</button>
+
+  <form method="post" style="margin-top:15px;">
+    <label>Threshold Value</label><br><br>
+    <input type="number" name="t" value="{{ threshold }}">
+    <button>Update</button>
+  </form>
+
+  {% if alert %}
+    <p class="alert">⚠ Threshold Exceeded</p>
+    <script>
+      if (localStorage.getItem("sirenEnabled") === "true") {
+        playSiren();
+      }
+    </script>
+  {% endif %}
+
+</div>
+
+<script>
+let audioCtx = null;
+
+function enableSiren() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  // IMPORTANT: resume context explicitly
+  audioCtx.resume().then(() => {
+    localStorage.setItem("sirenEnabled", "true");
+    playTestSound();
+    alert("Siren enabled. You should hear a test beep now.");
+  });
+}
+
+function playTestSound() {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.5, audioCtx.currentTime);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  osc.start();
+  setTimeout(() => osc.stop(), 500); // short test beep
+}
+
+function playSiren() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  audioCtx.resume().then(() => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "square";
+    osc.frequency.setValueAtTime(900, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.6, audioCtx.currentTime);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+    setTimeout(() => osc.stop(), 1500); // siren duration
+  });
+}
+</script>
+
+{% endblock %}

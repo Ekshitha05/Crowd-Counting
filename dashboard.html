@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <h2>Milestone 4: Admin Panel and Analytics</h2>
+  <span class="week">Weeks 7–8</span>
+</div>
+
+{% include 'sidebar.html' %}
+
+<div class="content">
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Admin Dashboard</h3>
+
+<div class="cards">
+  <div class="card">
+    Total Users<br><b>{{ users }}</b>
+  </div>
+  <div class="card">
+    Active Cameras<br><b>{{ cams }}</b>
+  </div>
+  <div class="card">
+    Current Crowd<br><b>{{ count }}</b>
+  </div>
+</div>
+
+{% endblock %}
+
+</div>
+
+</body>
+</html>

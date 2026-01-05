@@ -1,0 +1,65 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+.dashboard {
+    width: 420px;
+    padding: 25px;
+    margin: 40px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+}
+
+.stats div, .zones p {
+    margin: 8px 0;
+}
+
+.safe { color: #00ff00; }
+.danger { color: red; }
+
+canvas {
+    margin-top: 20px;
+}
+body {
+    background: #0e0e0e;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+}
+
+.left-panel {
+    width: 35%;
+}
+
+.right-panel {
+    width: 65%;
+}
+
+.card {
+    background: #1c1c1c;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.status.safe {
+    color: #00ff99;
+}
+
+.status.danger {
+    color: red;
+    font-weight: bold;
+}
+
+canvas {
+    height: 250px !important;
+}

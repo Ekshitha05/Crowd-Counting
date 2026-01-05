@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Weekly Analytics</h3>
+
+<div class="card">
+  <canvas id="chart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById("chart"),{
+  type:"bar",
+  data:{
+    labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+    datasets:[{data:{{ data }},backgroundColor:"#4fc3f7"}]
+  },
+  options:{plugins:{legend:{display:false}}}
+});
+</script>
+
+{% endblock %}
